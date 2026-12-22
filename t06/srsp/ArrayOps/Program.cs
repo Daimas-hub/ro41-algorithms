@@ -1,11 +1,11 @@
-﻿static void Show(int[] a)
+static void Show(int[] a)
 {
-    Console.WriteLine($"Исходный массив: {{{string.Join(", ", a)}}}");
+    Console.WriteLine($"Массив: [{string.Join(", ", a)}]");
     Console.WriteLine($"Sum = {ArrayOps.Sum(a)}");
     Console.WriteLine($"IndexOfMin = {ArrayOps.IndexOfMin(a)}");
     Console.WriteLine($"CountGreater (x = 2) = {ArrayOps.CountGreater(a, 2)}");
     ArrayOps.Reverse(a);
-    Console.WriteLine($"После Reverse: {{{string.Join(", ", a)}}}");
+    Console.WriteLine($"После Reverse: [{string.Join(", ", a)}]");
     Console.WriteLine();
 }
 

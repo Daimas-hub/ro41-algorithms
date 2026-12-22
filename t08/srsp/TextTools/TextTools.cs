@@ -1,47 +1,34 @@
-﻿using System.Text;
+using System.Text;
 
 public static class TextTools
 {
     public static int CountWords(string s)
     {
-        int count = 0;
-        for (int i = 0; i < s.Length; i++)
-            if (!char.IsWhiteSpace(s[i]) && (i == 0 || char.IsWhiteSpace(s[i - 1])))
-                count++;
-        return count;
+        return s.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length;
     }
 
     public static bool IsPalindrome(string s)
     {
-        int left = 0, right = s.Length - 1;
-        while (left < right)
-        {
-            if (char.IsWhiteSpace(s[left])) { left++; continue; }
-            if (char.IsWhiteSpace(s[right])) { right--; continue; }
-            if (char.ToUpperInvariant(s[left]) != char.ToUpperInvariant(s[right]))
+        s = s.Replace(" ", "").ToLowerInvariant();
+        for (int i = 0; i < s.Length / 2; i++)
+            if (s[i] != s[s.Length - 1 - i])
                 return false;
-            left++;
-            right--;
-        }
         return true;
     }
 
     public static string Initials(string fullName)
     {
-        var result = new StringBuilder();
-        foreach (string word in fullName.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
-        {
-            if (result.Length > 0) result.Append(' ');
-            result.Append(char.ToUpperInvariant(word[0])).Append('.');
-        }
-        return result.ToString();
+        string result = "";
+        foreach (string word in fullName.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+            result += char.ToUpperInvariant(word[0]) + ". ";
+        return result.TrimEnd();
     }
 
     public static string Repeat(string s, int n)
     {
-        var result = new StringBuilder();
+        var sb = new StringBuilder();
         for (int i = 0; i < n; i++)
-            result.Append(s);
-        return result.ToString();
+            sb.Append(s);
+        return sb.ToString();
     }
 }
